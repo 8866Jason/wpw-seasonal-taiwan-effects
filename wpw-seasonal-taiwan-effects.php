@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: WPW Seasonal 台灣 Effects
+ * Plugin Name: WPW Seasonal Taiwan Effects
  * Plugin URI: https://github.com/8866Jason/wpw-seasonal-taiwan-effects
- * Description: 輕量化台灣節慶特效外掛（聖誕節飄雪、農曆新年紅包與梅花、元旦彩帶、中秋節桂花）。採用 HTML5 Canvas + Vanilla JS，支援每年自動排程（含台灣農曆）、手機自動降低粒子數、prefers-reduced-motion 無障礙、WooCommerce 購物車與結帳頁排除，非節慶期間完全不載入任何前端資源。
+ * Description: Lightweight Taiwan seasonal Canvas effects (snow, Lunar New Year, New Year ribbons, Mid-Autumn osmanthus) with auto-scheduling.
  * Version: 1.0.0
- * Author: WPW Design (WPW 網頁設計工作室)
+ * Author: WPW Design
  * Author URI: https://wpw.design/
- * License: GPL v2 or later
+ * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wpw-seasonal-taiwan-effects
  * Requires at least: 5.3

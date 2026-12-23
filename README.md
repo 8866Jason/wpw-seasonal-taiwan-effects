@@ -3,6 +3,8 @@
 > 輕量化 WordPress 台灣節慶特效外掛 — 聖誕節飄雪、農曆新年紅包與梅花、元旦彩帶、中秋節桂花。  
 > 由 [WPW Design（WPW 網頁設計工作室）](https://wpw.design/) 免費開源維護。
 
+- **線上免安裝互動展示（GitHub Pages）**：https://8866jason.github.io/wpw-seasonal-taiwan-effects/
+- **直接下載外掛 ZIP（v1.0.0）**：[wpw-seasonal-taiwan-effects.zip](https://github.com/8866Jason/wpw-seasonal-taiwan-effects/releases/download/v1.0.0/wpw-seasonal-taiwan-effects.zip)
 - **授權條款**：GNU General Public License v2.0 or later（`GPL-2.0-or-later`）
 - **系統需求**：WordPress 5.3+ / PHP 7.4+
 - **版本**：`1.0.0`

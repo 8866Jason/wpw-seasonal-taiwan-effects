@@ -1,38 +1,61 @@
-=== WPW Seasonal 台灣 Effects ===
+=== WPW Seasonal Taiwan Effects ===
 Contributors: wpwdesign
-Tags: taiwan, seasonal effects, snow, lunar new year, mid-autumn, confetti, canvas
+Tags: taiwan, seasonal, snow, lunar new year, woocommerce
 Requires at least: 5.3
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-輕量化 WordPress 台灣節慶特效外掛：聖誕節飄雪、農曆新年紅包與梅花、元旦彩帶、中秋節桂花。HTML5 Canvas + Vanilla JS、自動排程、手機降粒子、排除 WooCommerce 購物車與結帳頁。
+Lightweight Taiwan seasonal Canvas effects (snow, Lunar New Year, New Year ribbons, Mid-Autumn osmanthus) with auto-scheduling.
 
 == Description ==
 
-**WPW Seasonal 台灣 Effects** 是由 [WPW Design（WPW 網頁設計工作室）](https://wpw.design/) 免費開源打造的輕量級 WordPress 節慶特效外掛，專為台灣網站設計四大主要節慶視覺氛圍，同時兼顧網站效能、無障礙與電商結帳轉換率：
+**WPW Seasonal Taiwan Effects** (WPW Seasonal 台灣 Effects) is a lightweight, zero-dependency WordPress plugin built by [WPW Design](https://wpw.design/) to add tasteful Taiwan seasonal animations to your website without hurting performance or checkout conversions.
 
-* **聖誕節**：純淨飄雪動畫（12/01 – 12/26）
-* **元旦**：節慶彩帶與紙花動畫（12/27 – 01/04）
-* **農曆新年**：紅包與梅花飄落（自動依台灣農曆正月初一計算，涵蓋除夕前至元宵節）
-* **中秋節**：金黃桂花飄落（自動依台灣農曆八月十五計算）
-* **自動排程**：內建 2025–2038 年台灣農曆官方日期表，亦支援於後台逐一開關或自訂固定 MM-DD 起訖日期
-* **純 HTML5 Canvas + Vanilla JS**：零 jQuery 依賴、Delta-Time 等速動畫（60Hz / 120Hz / 144Hz 一致流暢）
-* **效能控制**：螢幕寬度小於 768px 自動切換手機粒子數，分頁隱藏自動暫停渲染
-* **無障礙支援**：自動尊重作業系統 `prefers-reduced-motion: reduce` 設定，Canvas 標註 `aria-hidden="true"` 且 `pointer-events: none`
-* **WooCommerce 友善**：自動排除購物車（Cart）與結帳頁（Checkout），不干擾下單流程
-* **零 DOM 侵入**：完全不修改佈景主題原有 DOM 結構，僅於 `<body>` 疊加一層獨立覆蓋畫布
-* **零浪費載入**：非節慶期間不載入任何 JS/CSS 動畫資源，前端並內建日期到期防護以相容全頁快取
+= Four Built-in Taiwan Seasonal Effects =
+
+* **Christmas (聖誕節)**: Falling snow animation (default: Dec 1 – Dec 26)
+* **New Year (元旦)**: Festive ribbons & confetti animation (default: Dec 27 – Jan 4)
+* **Lunar New Year (農曆新年)**: Falling red envelopes & plum blossoms (built-in 2025–2038 Taiwan Lunar Calendar auto-scheduling, from 6 days before Lunar New Year through Lantern Festival)
+* **Mid-Autumn Festival (中秋節)**: Falling golden osmanthus blossoms (built-in 2025–2038 Taiwan Lunar Calendar auto-scheduling)
+
+= Performance, Accessibility & Compatibility =
+
+* **Zero Frontend Footprint Outside Festival Dates**: When no festival is active, zero JS/CSS assets are enqueued.
+* **HTML5 Canvas + Vanilla JS**: No jQuery dependency, no external CDN requests, and delta-time normalized rendering for smooth consistent speed across 60Hz, 120Hz, and 144Hz displays.
+* **Mobile Performance Control**: Automatically reduces particle count on viewports narrower than 768px, caps device pixel ratio at 2x, and pauses animation when browser tabs are hidden.
+* **Accessibility First**: Respects `prefers-reduced-motion: reduce`, marks the overlay canvas with `aria-hidden="true"`, and uses `pointer-events: none` so clicks and forms are never blocked.
+* **WooCommerce Friendly**: Automatically excludes WooCommerce Cart and Checkout pages by default.
+* **Zero DOM Mutation**: Never modifies your theme markup; appends a single non-interactive overlay canvas to `<body>`.
+* **Live Interactive Demo**: Preview all four effects in your browser at the [GitHub Pages Demo](https://8866jason.github.io/wpw-seasonal-taiwan-effects/).
 
 == Installation ==
 
-1. 下載 `wpw-seasonal-taiwan-effects.zip`，於 WordPress 後台前往「外掛 → 安裝外掛 → 上傳外掛」上傳並啟用。
-2. 前往「設定 → Seasonal 台灣 Effects」，確認自動排程、粒子數量與 WooCommerce 排除設定。
-3. 如需在非節慶日預覽效果，可開啟「即時預覽模式（僅限管理員可見）」，確認完畢後切換回關閉即可。
+1. Upload the `wpw-seasonal-taiwan-effects` folder to `/wp-content/plugins/`, or install the plugin ZIP via **Plugins → Add New → Upload Plugin**.
+2. Activate the plugin through the **Plugins** screen in WordPress.
+3. Go to **Settings → Seasonal 台灣 Effects** to review the current year's automatic solar/lunar schedule, adjust particle counts or speed, or test effects using the admin-only Preview Mode.
+
+== Frequently Asked Questions ==
+
+= Does this plugin load any JavaScript or CSS outside holiday periods? =
+
+No. Outside scheduled festival dates (when Preview Mode is off), the plugin returns early before calling `wp_enqueue_script()`, adding zero frontend requests.
+
+= How does automatic Lunar New Year and Mid-Autumn scheduling work? =
+
+The plugin includes a built-in official Taiwan Gregorian-to-Lunar lookup table for 2025–2038, evaluated in your WordPress site timezone (`wp_date()`). You can also override any festival with custom `MM-DD` start/end dates in the settings page.
+
+= Will the animations interfere with WooCommerce checkout or page caching? =
+
+No. WooCommerce Cart (`is_cart()`) and Checkout (`is_checkout()`) pages are excluded by default. For full-page caching (such as LiteSpeed Cache), saving settings triggers cache purge and the frontend script performs a secondary client-side date window check so cached pages stop animating automatically after a festival ends.
+
+= Does it respect reduced motion preferences? =
+
+Yes. If a visitor has `prefers-reduced-motion: reduce` enabled in their operating system or browser, the animation does not run.
 
 == Changelog ==
 
 = 1.0.0 =
-* 首次開源發布：支援台灣四大節慶（聖誕飄雪、農曆新年紅包與梅花、元旦彩帶、中秋桂花）、自動國／農曆排程、手機自動降粒子、prefers-reduced-motion、WooCommerce 購物車／結帳頁排除與 GitHub Pages 免安裝 HTML 互動展示頁。
+* Initial public release with four Taiwan seasonal Canvas effects (Christmas snow, Lunar New Year red envelopes & plum blossoms, New Year ribbons, Mid-Autumn osmanthus), automatic 2025–2038 Taiwan solar/lunar scheduling, mobile particle reduction, `prefers-reduced-motion` support, WooCommerce cart/checkout exclusion, and zero asset loading outside festival windows.

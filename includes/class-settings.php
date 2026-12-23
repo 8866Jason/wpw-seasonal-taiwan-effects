@@ -178,6 +178,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 		 */
 		public function purge_page_caches() {
 			if ( has_action( 'litespeed_purge_all' ) ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Official LiteSpeed Cache purge hook.
 				do_action( 'litespeed_purge_all' );
 			}
 			if ( function_exists( 'rocket_clean_domain' ) ) {
