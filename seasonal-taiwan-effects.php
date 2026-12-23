@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: WPW Seasonal Taiwan Effects
+ * Plugin Name: Seasonal Taiwan Effects
  * Plugin URI: https://github.com/8866Jason/wpw-seasonal-taiwan-effects
  * Description: Lightweight Taiwan seasonal Canvas effects (snow, Lunar New Year, New Year ribbons, Mid-Autumn osmanthus) with auto-scheduling.
  * Version: 1.0.0
@@ -8,53 +8,54 @@
  * Author URI: https://wpw.design/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: wpw-seasonal-taiwan-effects
+ * Text Domain: seasonal-taiwan-effects
+ * Domain Path: /languages
  * Requires at least: 5.3
  * Requires PHP: 7.4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPW_STE_VERSION', '1.0.0' );
-define( 'WPW_STE_PLUGIN_FILE', __FILE__ );
-define( 'WPW_STE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WPW_STE_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'WPW_STE_OPTION_KEY', 'wpw_seasonal_taiwan_effects_options' );
+define( 'SEASONAL_TAIWAN_EFFECTS_VERSION', '1.0.0' );
+define( 'SEASONAL_TAIWAN_EFFECTS_FILE', __FILE__ );
+define( 'SEASONAL_TAIWAN_EFFECTS_DIR', plugin_dir_path( __FILE__ ) );
+define( 'SEASONAL_TAIWAN_EFFECTS_URL', plugin_dir_url( __FILE__ ) );
+define( 'SEASONAL_TAIWAN_EFFECTS_OPTION_KEY', 'seasonal_taiwan_effects_options' );
 
-require_once WPW_STE_PLUGIN_DIR . 'includes/class-schedule.php';
-require_once WPW_STE_PLUGIN_DIR . 'includes/class-settings.php';
+require_once SEASONAL_TAIWAN_EFFECTS_DIR . 'includes/class-schedule.php';
+require_once SEASONAL_TAIWAN_EFFECTS_DIR . 'includes/class-settings.php';
 
-if ( ! class_exists( 'WPW_Seasonal_Taiwan_Effects' ) ) {
+if ( ! class_exists( 'Seasonal_Taiwan_Effects' ) ) {
 
-	final class WPW_Seasonal_Taiwan_Effects {
+	final class Seasonal_Taiwan_Effects {
 
-		const SCRIPT_HANDLE = 'wpw-seasonal-taiwan-effects';
+		const SCRIPT_HANDLE = 'seasonal-taiwan-effects';
 
 		/**
 		 * Singleton instance.
 		 *
-		 * @var WPW_Seasonal_Taiwan_Effects|null
+		 * @var Seasonal_Taiwan_Effects|null
 		 */
 		private static $instance = null;
 
 		/**
 		 * Schedule helper instance.
 		 *
-		 * @var WPW_STE_Schedule
+		 * @var Seasonal_Taiwan_Effects_Schedule
 		 */
 		public $schedule;
 
 		/**
 		 * Settings controller instance.
 		 *
-		 * @var WPW_STE_Settings
+		 * @var Seasonal_Taiwan_Effects_Settings
 		 */
 		public $settings;
 
 		/**
 		 * Get singleton instance.
 		 *
-		 * @return WPW_Seasonal_Taiwan_Effects
+		 * @return Seasonal_Taiwan_Effects
 		 */
 		public static function instance() {
 			if ( null === self::$instance ) {
@@ -67,12 +68,12 @@ if ( ! class_exists( 'WPW_Seasonal_Taiwan_Effects' ) ) {
 		 * Bootstrap plugin components and hooks.
 		 */
 		private function __construct() {
-			$this->schedule = new WPW_STE_Schedule();
-			$this->settings = new WPW_STE_Settings( $this->schedule );
+			$this->schedule = new Seasonal_Taiwan_Effects_Schedule();
+			$this->settings = new Seasonal_Taiwan_Effects_Settings( $this->schedule );
 
 			add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ), 99 );
 			add_filter(
-				'plugin_action_links_' . plugin_basename( WPW_STE_PLUGIN_FILE ),
+				'plugin_action_links_' . plugin_basename( SEASONAL_TAIWAN_EFFECTS_FILE ),
 				array( $this, 'add_plugin_action_links' )
 			);
 		}
@@ -84,11 +85,11 @@ if ( ! class_exists( 'WPW_Seasonal_Taiwan_Effects' ) ) {
 		 * @return array
 		 */
 		public function add_plugin_action_links( $links ) {
-			$url  = admin_url( 'options-general.php?page=' . WPW_STE_Settings::PAGE_SLUG );
+			$url  = admin_url( 'options-general.php?page=' . Seasonal_Taiwan_Effects_Settings::PAGE_SLUG );
 			$link = sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( $url ),
-				esc_html__( '設定', 'wpw-seasonal-taiwan-effects' )
+				esc_html__( 'Settings', 'seasonal-taiwan-effects' )
 			);
 			array_unshift( $links, $link );
 			return $links;
@@ -138,7 +139,7 @@ if ( ! class_exists( 'WPW_Seasonal_Taiwan_Effects' ) ) {
 			}
 
 			$config = apply_filters(
-				'wpw_ste_frontend_config',
+				'seasonal_taiwan_effects_frontend_config',
 				array(
 					'autoStart'    => true,
 					'effect'       => $active['effect'],
@@ -157,15 +158,15 @@ if ( ! class_exists( 'WPW_Seasonal_Taiwan_Effects' ) ) {
 
 			wp_enqueue_script(
 				self::SCRIPT_HANDLE,
-				WPW_STE_PLUGIN_URL . 'assets/js/seasonal-effects.js',
+				SEASONAL_TAIWAN_EFFECTS_URL . 'assets/js/seasonal-effects.js',
 				array(),
-				WPW_STE_VERSION,
+				SEASONAL_TAIWAN_EFFECTS_VERSION,
 				true
 			);
 
 			wp_add_inline_script(
 				self::SCRIPT_HANDLE,
-				'window.wpwSeasonalEffectsConfig = ' . wp_json_encode( $config ) . ';',
+				'window.seasonalTaiwanEffectsConfig = ' . wp_json_encode( $config ) . ';',
 				'before'
 			);
 		}
@@ -210,5 +211,5 @@ if ( ! class_exists( 'WPW_Seasonal_Taiwan_Effects' ) ) {
 		}
 	}
 
-	WPW_Seasonal_Taiwan_Effects::instance();
+	Seasonal_Taiwan_Effects::instance();
 }

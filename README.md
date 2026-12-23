@@ -1,12 +1,12 @@
-# WPW Seasonal 台灣 Effects
+# Seasonal Taiwan Effects（WPW Seasonal 台灣 Effects）
 
 > 輕量化 WordPress 台灣節慶特效外掛 — 聖誕節飄雪、農曆新年紅包與梅花、元旦彩帶、中秋節桂花。  
 > 由 [WPW Design（WPW 網頁設計工作室）](https://wpw.design/) 免費開源維護。
 
 - **線上免安裝互動展示（GitHub Pages）**：https://8866jason.github.io/wpw-seasonal-taiwan-effects/
-- **直接下載外掛 ZIP（v1.0.0）**：[wpw-seasonal-taiwan-effects.zip](https://github.com/8866Jason/wpw-seasonal-taiwan-effects/releases/download/v1.0.0/wpw-seasonal-taiwan-effects.zip)
+- **直接下載外掛 ZIP（v1.0.0）**：[seasonal-taiwan-effects.zip](https://github.com/8866Jason/wpw-seasonal-taiwan-effects/releases/download/v1.0.0/seasonal-taiwan-effects.zip)
 - **授權條款**：GNU General Public License v2.0 or later（`GPL-2.0-or-later`）
-- **系統需求**：WordPress 5.3+ / PHP 7.4+
+- **系統需求**：WordPress 5.3+ / PHP 7.4+（支援至 WordPress 7.2）
 - **版本**：`1.0.0`
 
 ---
@@ -51,7 +51,7 @@ wp plugin activate wpw-seasonal-taiwan-effects
 
 ```php
 // 調整前端動畫參數
-add_filter( 'wpw_ste_frontend_config', function ( array $config ): array {
+add_filter( 'seasonal_taiwan_effects_frontend_config', function ( array $config ): array {
 	$config['desktopCount'] = 60;
 	$config['mobileCount']  = 24;
 	$config['speedScale']   = 1.0;
@@ -66,15 +66,16 @@ add_filter( 'wpw_ste_frontend_config', function ( array $config ): array {
 ## 檔案架構
 
 ```text
-wpw-seasonal-taiwan-effects/
-├── wpw-seasonal-taiwan-effects.php  # 外掛主進入點與條件式資源載入
+seasonal-taiwan-effects/
+├── seasonal-taiwan-effects.php      # 外掛主進入點與條件式資源載入
 ├── includes/
 │   ├── class-schedule.php           # 台灣國曆＋農曆（2025–2038）自動排程引擎
 │   └── class-settings.php           # 後台 Settings API 設定頁與快取清除
 ├── assets/js/seasonal-effects.js    # 零依賴 HTML5 Canvas 四大節慶動畫引擎
+├── languages/                       # 繁體中文（zh_TW）語系檔
 ├── docs/                            # GitHub Pages 免安裝 HTML 互動展示頁
 ├── uninstall.php                    # 移除外掛時自動清理設定選項
-├── readme.txt                       # WordPress 標準外掛說明檔
+├── readme.txt                       # WordPress.org 標準外掛說明檔
 └── LICENSE                          # GPL v2 or later
 ```
 

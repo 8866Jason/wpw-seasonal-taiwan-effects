@@ -1,6 +1,6 @@
-=== WPW Seasonal Taiwan Effects ===
+=== Seasonal Taiwan Effects ===
 Contributors: wpwdesign
-Tags: taiwan, seasonal, snow, lunar new year, woocommerce
+Tags: taiwan, seasonal, snow, lunar new year, holiday
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -12,7 +12,7 @@ Lightweight Taiwan seasonal Canvas effects (snow, Lunar New Year, New Year ribbo
 
 == Description ==
 
-**WPW Seasonal Taiwan Effects** (WPW Seasonal 台灣 Effects) is a lightweight, zero-dependency WordPress plugin built by [WPW Design](https://wpw.design/) to add tasteful Taiwan seasonal animations to your website without hurting performance or checkout conversions.
+**Seasonal Taiwan Effects** is a lightweight, zero-dependency WordPress plugin built by [WPW Design](https://wpw.design/) to add tasteful Taiwan seasonal animations to your website without hurting performance or checkout conversions.
 
 = Four Built-in Taiwan Seasonal Effects =
 
@@ -33,9 +33,9 @@ Lightweight Taiwan seasonal Canvas effects (snow, Lunar New Year, New Year ribbo
 
 == Installation ==
 
-1. Upload the `wpw-seasonal-taiwan-effects` folder to `/wp-content/plugins/`, or install the plugin ZIP via **Plugins → Add New → Upload Plugin**.
+1. Upload the `seasonal-taiwan-effects` folder to `/wp-content/plugins/`, or install the plugin ZIP via **Plugins → Add New → Upload Plugin**.
 2. Activate the plugin through the **Plugins** screen in WordPress.
-3. Go to **Settings → Seasonal 台灣 Effects** to review the current year's automatic solar/lunar schedule, adjust particle counts or speed, or test effects using the admin-only Preview Mode.
+3. Go to **Settings → Seasonal Taiwan Effects** to review the current year's automatic solar/lunar schedule, adjust particle counts or speed, or test effects using the admin-only Preview Mode.
 
 == Frequently Asked Questions ==
 
@@ -58,4 +58,4 @@ Yes. If a visitor has `prefers-reduced-motion: reduce` enabled in their operatin
 == Changelog ==
 
 = 1.0.0 =
-* Initial public release with four Taiwan seasonal Canvas effects (Christmas snow, Lunar New Year red envelopes & plum blossoms, New Year ribbons, Mid-Autumn osmanthus), automatic 2025–2038 Taiwan solar/lunar scheduling, mobile particle reduction, `prefers-reduced-motion` support, WooCommerce cart/checkout exclusion, and zero asset loading outside festival windows.
+* Initial public release with four Taiwan seasonal Canvas effects (Christmas snow, Lunar New Year red envelopes & plum blossoms, New Year ribbons, Mid-Autumn osmanthus), automatic 2025–2038 Taiwan solar/lunar scheduling, mobile particle reduction, `prefers-reduced-motion` support, WooCommerce cart/checkout exclusion, Traditional Chinese (`zh_TW`) localization, and zero asset loading outside festival windows.

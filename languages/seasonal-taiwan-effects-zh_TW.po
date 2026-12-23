@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Seasonal Taiwan Effects 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wpw.design/\n"
+"POT-Creation-Date: 2026-12-23 10:15+0800\n"
+"PO-Revision-Date: 2026-12-23 10:15+0800\n"
+"Last-Translator: WPW Design <service@wpw.design>\n"
+"Language-Team: Traditional Chinese <zh_TW@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: seasonal-taiwan-effects\n"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Christmas"
+msgstr "聖誕節"
+
+msgid "Falling Snow"
+msgstr "飄雪動畫"
+
+msgid "Fixed annually: Dec 1 – Dec 26"
+msgstr "每年固定 12/01 – 12/26"
+
+msgid "New Year"
+msgstr "元旦"
+
+msgid "Festive Ribbons & Confetti"
+msgstr "彩帶動畫"
+
+msgid "Fixed annually: Dec 27 – Jan 4"
+msgstr "每年固定 12/27 – 隔年 01/04"
+
+msgid "Lunar New Year"
+msgstr "農曆新年"
+
+msgid "Red Envelopes & Plum Blossoms"
+msgstr "紅包、梅花飄落"
+
+msgid "Auto Taiwan Lunar Calendar: 6 days before Lunar Jan 1 through Lantern Festival"
+msgstr "自動依台灣農曆：初一前 6 天至正月十五元宵節"
+
+msgid "Mid-Autumn Festival"
+msgstr "中秋節"
+
+msgid "Falling Osmanthus Blossoms"
+msgstr "桂花飄落"
+
+msgid "Auto Taiwan Lunar Calendar: 7 days before through 2 days after Mid-Autumn Day"
+msgstr "自動依台灣農曆：中秋前 7 天至中秋後 2 天"
+
+msgid "Seasonal Taiwan Effects"
+msgstr "Seasonal 台灣 Effects"
+
+msgid "You do not have permission to access this settings page."
+msgstr "您沒有權限存取此設定頁面。"
+
+msgid "Lightweight Taiwan seasonal Canvas animation plugin (HTML5 Canvas + Vanilla JS). Loads zero frontend assets outside scheduled festival dates and never modifies your existing theme DOM."
+msgstr "輕量化台灣節慶動畫外掛（HTML5 Canvas + Vanilla JS），非節慶期間完全不載入任何前端資源，不更動原有佈景 DOM 結構。"
+
+msgid "Site Date:"
+msgstr "目前站台日期："
+
+msgid "Schedule Status:"
+msgstr "自動排程狀態："
+
+#. translators: 1: festival label, 2: effect name
+msgid "Preview Mode Active — %1$s (%2$s)"
+msgstr "預覽模式啟用中 — %1$s（%2$s）"
+
+#. translators: 1: festival label, 2: effect name, 3: start date, 4: end date
+msgid "Active Festival — %1$s (%2$s, %3$s to %4$s)"
+msgstr "節慶生效中 — %1$s（%2$s，%3$s ～ %4$s）"
+
+msgid "Outside festival dates (0 KB frontend footprint, no scripts loaded)"
+msgstr "非節慶期間（前台 0 KB，不載入任何動畫腳本）"
+
+msgid "General & Performance Controls"
+msgstr "基本開關與效能控制"
+
+msgid "Enable Auto-Scheduling"
+msgstr "啟用自動節慶排程"
+
+msgid "Automatically enable seasonal animations during scheduled Taiwan festival dates"
+msgstr "於設定的台灣節慶日期區間自動啟用前台特效"
+
+msgid "Desktop Particle Count"
+msgstr "桌面粒子數量"
+
+msgid "Recommended 40–80. Default: 60."
+msgstr "建議 40–80，預設 60。"
+
+msgid "Mobile Particle Count (< 768px)"
+msgstr "手機粒子數量（< 768px）"
+
+msgid "Automatically reduces particles on mobile devices for smooth rendering and battery life. Default: 24."
+msgstr "行動裝置自動降低粒子數以維持流暢與省電，預設 24。"
+
+msgid "Animation Speed Multiplier"
+msgstr "動畫速度倍率"
+
+msgid "Default: 1.0 (delta-time normalized across 60Hz / 120Hz / 144Hz displays; 0.7 slower, 1.3 faster)."
+msgstr "預設 1.0（已針對 60Hz / 120Hz / 144Hz 螢幕做等速補償；0.7 更慢，1.3 稍快）。"
+
+msgid "Mouse Breeze Interaction"
+msgstr "滑鼠微風跟隨"
+
+msgid "Gently drift particles according to horizontal mouse movement"
+msgstr "粒子隨滑鼠左右移動輕微飄移"
+
+msgid "WooCommerce Protection"
+msgstr "WooCommerce 保護"
+
+msgid "Automatically exclude WooCommerce Cart and Checkout pages (zero scripts loaded)"
+msgstr "自動排除 WooCommerce 購物車與結帳頁（完全不載入腳本）"
+
+msgid "Canvas z-index"
+msgstr "Canvas z-index"
+
+msgid "Live Preview Mode (Testing)"
+msgstr "即時預覽模式（測試用）"
+
+msgid "Off (follow automatic schedule)"
+msgstr "關閉（依自動排程運作）"
+
+msgid "Restrict preview mode to logged-in administrators only"
+msgstr "僅限登入之管理員可見預覽特效（不影響一般訪客）"
+
+#. translators: %d: 4-digit current year
+msgid "%d Taiwan Festival Auto-Schedule"
+msgstr "%d 年台灣節慶自動排程設定"
+
+msgid "Leave custom dates blank to use the built-in Taiwan solar/lunar calendar calculation. To override with fixed dates, enter MM-DD (e.g. 12-01 and 12-26)."
+msgstr "開始／結束日期留空即套用內建台灣國／農曆自動計算；若需自訂固定日期，請填入 MM-DD（例如 12-01、12-26）。"
+
+msgid "Enable"
+msgstr "啟用"
+
+msgid "Festival"
+msgstr "節慶"
+
+msgid "Animation Effect"
+msgstr "動畫特效"
+
+msgid "Scheduled Range This Year"
+msgstr "今年自動排程區間"
+
+msgid "Custom Start (MM-DD)"
+msgstr "自訂開始 (MM-DD)"
+
+msgid "Custom End (MM-DD)"
+msgstr "自訂結束 (MM-DD)"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Save Settings"
+msgstr "儲存設定"

@@ -1,38 +1,38 @@
 <?php
 /**
- * Admin Settings Page (Settings -> Seasonal 台灣 Effects).
+ * Admin Settings Page (Settings -> Seasonal Taiwan Effects).
  *
- * @package WPW_Seasonal_Taiwan_Effects
+ * @package Seasonal_Taiwan_Effects
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists( 'WPW_STE_Settings' ) ) {
+if ( ! class_exists( 'Seasonal_Taiwan_Effects_Settings' ) ) {
 
-	class WPW_STE_Settings {
+	class Seasonal_Taiwan_Effects_Settings {
 
-		const PAGE_SLUG    = 'wpw-seasonal-taiwan-effects';
-		const OPTION_GROUP = 'wpw_ste_settings_group';
+		const PAGE_SLUG    = 'seasonal-taiwan-effects';
+		const OPTION_GROUP = 'seasonal_taiwan_effects_settings_group';
 
 		/**
 		 * Schedule helper.
 		 *
-		 * @var WPW_STE_Schedule
+		 * @var Seasonal_Taiwan_Effects_Schedule
 		 */
 		private $schedule;
 
 		/**
 		 * Constructor.
 		 *
-		 * @param WPW_STE_Schedule $schedule Scheduler instance.
+		 * @param Seasonal_Taiwan_Effects_Schedule $schedule Scheduler instance.
 		 */
-		public function __construct( WPW_STE_Schedule $schedule ) {
+		public function __construct( Seasonal_Taiwan_Effects_Schedule $schedule ) {
 			$this->schedule = $schedule;
 
 			add_action( 'admin_menu', array( $this, 'register_menu' ) );
 			add_action( 'admin_init', array( $this, 'register_settings' ) );
-			add_action( 'update_option_' . WPW_STE_OPTION_KEY, array( $this, 'purge_page_caches' ), 10, 0 );
-			add_action( 'add_option_' . WPW_STE_OPTION_KEY, array( $this, 'purge_page_caches' ), 10, 0 );
+			add_action( 'update_option_' . SEASONAL_TAIWAN_EFFECTS_OPTION_KEY, array( $this, 'purge_page_caches' ), 10, 0 );
+			add_action( 'add_option_' . SEASONAL_TAIWAN_EFFECTS_OPTION_KEY, array( $this, 'purge_page_caches' ), 10, 0 );
 		}
 
 		/**
@@ -67,7 +67,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 		 */
 		public function get_options() {
 			$defaults = $this->get_defaults();
-			$saved    = get_option( WPW_STE_OPTION_KEY, array() );
+			$saved    = get_option( SEASONAL_TAIWAN_EFFECTS_OPTION_KEY, array() );
 
 			if ( ! is_array( $saved ) ) {
 				$saved = array();
@@ -79,7 +79,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 				$merged['festivals'] = $defaults['festivals'];
 			} else {
 				foreach ( $defaults['festivals'] as $id => $f_default ) {
-					$f_saved                 = isset( $merged['festivals'][ $id ] ) && is_array( $merged['festivals'][ $id ] )
+					$f_saved                    = isset( $merged['festivals'][ $id ] ) && is_array( $merged['festivals'][ $id ] )
 						? $merged['festivals'][ $id ]
 						: array();
 					$merged['festivals'][ $id ] = wp_parse_args( $f_saved, $f_default );
@@ -94,8 +94,8 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 		 */
 		public function register_menu() {
 			add_options_page(
-				__( 'WPW Seasonal 台灣 Effects', 'wpw-seasonal-taiwan-effects' ),
-				__( 'Seasonal 台灣 Effects', 'wpw-seasonal-taiwan-effects' ),
+				__( 'Seasonal Taiwan Effects', 'seasonal-taiwan-effects' ),
+				__( 'Seasonal Taiwan Effects', 'seasonal-taiwan-effects' ),
 				'manage_options',
 				self::PAGE_SLUG,
 				array( $this, 'render_page' )
@@ -108,7 +108,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 		public function register_settings() {
 			register_setting(
 				self::OPTION_GROUP,
-				WPW_STE_OPTION_KEY,
+				SEASONAL_TAIWAN_EFFECTS_OPTION_KEY,
 				array(
 					'type'              => 'array',
 					'sanitize_callback' => array( $this, 'sanitize_options' ),
@@ -194,7 +194,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 		 */
 		public function render_page() {
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_die( esc_html__( '您沒有權限存取此設定頁面。', 'wpw-seasonal-taiwan-effects' ) );
+				wp_die( esc_html__( 'You do not have permission to access this settings page.', 'seasonal-taiwan-effects' ) );
 			}
 
 			$options  = $this->get_options();
@@ -203,24 +203,24 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 			$active   = ! empty( $options['enabled'] ) ? $this->schedule->get_active_festival( $options, $today ) : null;
 			$meta     = $this->schedule->get_festivals_meta();
 			$summary  = $this->schedule->get_year_schedule_summary( $year, $options );
-			$opt_name = WPW_STE_OPTION_KEY;
+			$opt_name = SEASONAL_TAIWAN_EFFECTS_OPTION_KEY;
 			?>
 			<div class="wrap">
-				<h1><?php esc_html_e( 'WPW Seasonal 台灣 Effects', 'wpw-seasonal-taiwan-effects' ); ?></h1>
-				<p><?php esc_html_e( '輕量化台灣節慶動畫外掛（HTML5 Canvas + Vanilla JS），非節慶期間完全不載入任何前端資源，不更動原有佈景 DOM 結構。', 'wpw-seasonal-taiwan-effects' ); ?></p>
+				<h1><?php esc_html_e( 'Seasonal Taiwan Effects', 'seasonal-taiwan-effects' ); ?></h1>
+				<p><?php esc_html_e( 'Lightweight Taiwan seasonal Canvas animation plugin (HTML5 Canvas + Vanilla JS). Loads zero frontend assets outside scheduled festival dates and never modifies your existing theme DOM.', 'seasonal-taiwan-effects' ); ?></p>
 
 				<div class="notice notice-info inline" style="margin: 16px 0; padding: 12px 16px;">
 					<p style="margin: 0;">
-						<strong><?php esc_html_e( '目前站台日期：', 'wpw-seasonal-taiwan-effects' ); ?></strong>
+						<strong><?php esc_html_e( 'Site Date:', 'seasonal-taiwan-effects' ); ?></strong>
 						<code><?php echo esc_html( $today ); ?></code>
 						&nbsp;|&nbsp;
-						<strong><?php esc_html_e( '自動排程狀態：', 'wpw-seasonal-taiwan-effects' ); ?></strong>
+						<strong><?php esc_html_e( 'Schedule Status:', 'seasonal-taiwan-effects' ); ?></strong>
 						<?php if ( ! empty( $options['preview_effect'] ) && isset( $meta[ $options['preview_effect'] ] ) ) : ?>
 							<span style="color:#b45309;font-weight:600;">
 								<?php
 								printf(
 									/* translators: 1: festival label, 2: effect name */
-									esc_html__( '預覽模式啟用中 — %1$s（%2$s）', 'wpw-seasonal-taiwan-effects' ),
+									esc_html__( 'Preview Mode Active — %1$s (%2$s)', 'seasonal-taiwan-effects' ),
 									esc_html( $meta[ $options['preview_effect'] ]['label'] ),
 									esc_html( $meta[ $options['preview_effect'] ]['effect_name'] )
 								);
@@ -231,7 +231,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 								<?php
 								printf(
 									/* translators: 1: festival label, 2: effect name, 3: start date, 4: end date */
-									esc_html__( '節慶生效中 — %1$s（%2$s，%3$s ～ %4$s）', 'wpw-seasonal-taiwan-effects' ),
+									esc_html__( 'Active Festival — %1$s (%2$s, %3$s to %4$s)', 'seasonal-taiwan-effects' ),
 									esc_html( $active['label'] ),
 									esc_html( $active['effect_name'] ),
 									esc_html( $active['start_date'] ),
@@ -240,7 +240,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 								?>
 							</span>
 						<?php else : ?>
-							<span><?php esc_html_e( '非節慶期間（前台 0 KB，不載入任何動畫腳本）', 'wpw-seasonal-taiwan-effects' ); ?></span>
+							<span><?php esc_html_e( 'Outside festival dates (0 KB frontend footprint, no scripts loaded)', 'seasonal-taiwan-effects' ); ?></span>
 						<?php endif; ?>
 					</p>
 				</div>
@@ -248,67 +248,67 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 				<form method="post" action="options.php">
 					<?php settings_fields( self::OPTION_GROUP ); ?>
 
-					<h2 class="title"><?php esc_html_e( '基本開關與效能控制', 'wpw-seasonal-taiwan-effects' ); ?></h2>
+					<h2 class="title"><?php esc_html_e( 'General & Performance Controls', 'seasonal-taiwan-effects' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><?php esc_html_e( '啟用自動節慶排程', 'wpw-seasonal-taiwan-effects' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Enable Auto-Scheduling', 'seasonal-taiwan-effects' ); ?></th>
 							<td>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $opt_name ); ?>[enabled]" value="1" <?php checked( 1, (int) $options['enabled'] ); ?> />
-									<?php esc_html_e( '於設定的台灣節慶日期區間自動啟用前台特效', 'wpw-seasonal-taiwan-effects' ); ?>
+									<?php esc_html_e( 'Automatically enable seasonal animations during scheduled Taiwan festival dates', 'seasonal-taiwan-effects' ); ?>
 								</label>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="wpw_ste_desktop_count"><?php esc_html_e( '桌面粒子數量', 'wpw-seasonal-taiwan-effects' ); ?></label></th>
+							<th scope="row"><label for="ste_desktop_count"><?php esc_html_e( 'Desktop Particle Count', 'seasonal-taiwan-effects' ); ?></label></th>
 							<td>
-								<input id="wpw_ste_desktop_count" type="number" min="10" max="160" name="<?php echo esc_attr( $opt_name ); ?>[desktop_count]" value="<?php echo esc_attr( (string) $options['desktop_count'] ); ?>" class="small-text" />
-								<p class="description"><?php esc_html_e( '建議 40–80，預設 60。', 'wpw-seasonal-taiwan-effects' ); ?></p>
+								<input id="ste_desktop_count" type="number" min="10" max="160" name="<?php echo esc_attr( $opt_name ); ?>[desktop_count]" value="<?php echo esc_attr( (string) $options['desktop_count'] ); ?>" class="small-text" />
+								<p class="description"><?php esc_html_e( 'Recommended 40–80. Default: 60.', 'seasonal-taiwan-effects' ); ?></p>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="wpw_ste_mobile_count"><?php esc_html_e( '手機粒子數量（< 768px）', 'wpw-seasonal-taiwan-effects' ); ?></label></th>
+							<th scope="row"><label for="ste_mobile_count"><?php esc_html_e( 'Mobile Particle Count (< 768px)', 'seasonal-taiwan-effects' ); ?></label></th>
 							<td>
-								<input id="wpw_ste_mobile_count" type="number" min="5" max="80" name="<?php echo esc_attr( $opt_name ); ?>[mobile_count]" value="<?php echo esc_attr( (string) $options['mobile_count'] ); ?>" class="small-text" />
-								<p class="description"><?php esc_html_e( '行動裝置自動降低粒子數以維持流暢與省電，預設 24。', 'wpw-seasonal-taiwan-effects' ); ?></p>
+								<input id="ste_mobile_count" type="number" min="5" max="80" name="<?php echo esc_attr( $opt_name ); ?>[mobile_count]" value="<?php echo esc_attr( (string) $options['mobile_count'] ); ?>" class="small-text" />
+								<p class="description"><?php esc_html_e( 'Automatically reduces particles on mobile devices for smooth rendering and battery life. Default: 24.', 'seasonal-taiwan-effects' ); ?></p>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="wpw_ste_speed_scale"><?php esc_html_e( '動畫速度倍率', 'wpw-seasonal-taiwan-effects' ); ?></label></th>
+							<th scope="row"><label for="ste_speed_scale"><?php esc_html_e( 'Animation Speed Multiplier', 'seasonal-taiwan-effects' ); ?></label></th>
 							<td>
-								<input id="wpw_ste_speed_scale" type="number" step="0.1" min="0.3" max="2.0" name="<?php echo esc_attr( $opt_name ); ?>[speed_scale]" value="<?php echo esc_attr( (string) $options['speed_scale'] ); ?>" class="small-text" />
-								<p class="description"><?php esc_html_e( '預設 1.0（已針對 60Hz / 120Hz / 144Hz 螢幕做等速補償；0.7 更慢，1.3 稍快）。', 'wpw-seasonal-taiwan-effects' ); ?></p>
+								<input id="ste_speed_scale" type="number" step="0.1" min="0.3" max="2.0" name="<?php echo esc_attr( $opt_name ); ?>[speed_scale]" value="<?php echo esc_attr( (string) $options['speed_scale'] ); ?>" class="small-text" />
+								<p class="description"><?php esc_html_e( 'Default: 1.0 (delta-time normalized across 60Hz / 120Hz / 144Hz displays; 0.7 slower, 1.3 faster).', 'seasonal-taiwan-effects' ); ?></p>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( '滑鼠微風跟隨', 'wpw-seasonal-taiwan-effects' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Mouse Breeze Interaction', 'seasonal-taiwan-effects' ); ?></th>
 							<td>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $opt_name ); ?>[follow_mouse]" value="1" <?php checked( 1, (int) $options['follow_mouse'] ); ?> />
-									<?php esc_html_e( '粒子隨滑鼠左右移動輕微飄移', 'wpw-seasonal-taiwan-effects' ); ?>
+									<?php esc_html_e( 'Gently drift particles according to horizontal mouse movement', 'seasonal-taiwan-effects' ); ?>
 								</label>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'WooCommerce 保護', 'wpw-seasonal-taiwan-effects' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'WooCommerce Protection', 'seasonal-taiwan-effects' ); ?></th>
 							<td>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $opt_name ); ?>[exclude_woocommerce]" value="1" <?php checked( 1, (int) $options['exclude_woocommerce'] ); ?> />
-									<?php esc_html_e( '自動排除 WooCommerce 購物車與結帳頁（完全不載入腳本）', 'wpw-seasonal-taiwan-effects' ); ?>
+									<?php esc_html_e( 'Automatically exclude WooCommerce Cart and Checkout pages (zero scripts loaded)', 'seasonal-taiwan-effects' ); ?>
 								</label>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="wpw_ste_z_index"><?php esc_html_e( 'Canvas z-index', 'wpw-seasonal-taiwan-effects' ); ?></label></th>
+							<th scope="row"><label for="ste_z_index"><?php esc_html_e( 'Canvas z-index', 'seasonal-taiwan-effects' ); ?></label></th>
 							<td>
-								<input id="wpw_ste_z_index" type="number" min="1" max="2147483647" name="<?php echo esc_attr( $opt_name ); ?>[z_index]" value="<?php echo esc_attr( (string) $options['z_index'] ); ?>" class="small-text" />
+								<input id="ste_z_index" type="number" min="1" max="2147483647" name="<?php echo esc_attr( $opt_name ); ?>[z_index]" value="<?php echo esc_attr( (string) $options['z_index'] ); ?>" class="small-text" />
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="wpw_ste_preview_effect"><?php esc_html_e( '即時預覽模式（測試用）', 'wpw-seasonal-taiwan-effects' ); ?></label></th>
+							<th scope="row"><label for="ste_preview_effect"><?php esc_html_e( 'Live Preview Mode (Testing)', 'seasonal-taiwan-effects' ); ?></label></th>
 							<td>
-								<select id="wpw_ste_preview_effect" name="<?php echo esc_attr( $opt_name ); ?>[preview_effect]">
-									<option value=""><?php esc_html_e( '關閉（依自動排程運作）', 'wpw-seasonal-taiwan-effects' ); ?></option>
+								<select id="ste_preview_effect" name="<?php echo esc_attr( $opt_name ); ?>[preview_effect]">
+									<option value=""><?php esc_html_e( 'Off (follow automatic schedule)', 'seasonal-taiwan-effects' ); ?></option>
 									<?php foreach ( $meta as $id => $info ) : ?>
 										<option value="<?php echo esc_attr( $id ); ?>" <?php selected( $id, (string) $options['preview_effect'] ); ?>>
 											<?php echo esc_html( $info['label'] . ' — ' . $info['effect_name'] ); ?>
@@ -318,7 +318,7 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 								<br />
 								<label style="display:inline-block;margin-top:6px;">
 									<input type="checkbox" name="<?php echo esc_attr( $opt_name ); ?>[preview_admin_only]" value="1" <?php checked( 1, (int) $options['preview_admin_only'] ); ?> />
-									<?php esc_html_e( '僅限登入之管理員可見預覽特效（不影響一般訪客）', 'wpw-seasonal-taiwan-effects' ); ?>
+									<?php esc_html_e( 'Restrict preview mode to logged-in administrators only', 'seasonal-taiwan-effects' ); ?>
 								</label>
 							</td>
 						</tr>
@@ -327,32 +327,32 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 					<h2 class="title">
 						<?php
 						printf(
-							/* translators: %d: current year */
-							esc_html__( '%d 年台灣節慶自動排程設定', 'wpw-seasonal-taiwan-effects' ),
+							/* translators: %d: 4-digit current year */
+							esc_html__( '%d Taiwan Festival Auto-Schedule', 'seasonal-taiwan-effects' ),
 							(int) $year
 						);
 						?>
 					</h2>
-					<p class="description"><?php esc_html_e( '開始／結束日期留空即套用內建台灣國／農曆自動計算；若需自訂固定日期，請填入 MM-DD（例如 12-01、12-26）。', 'wpw-seasonal-taiwan-effects' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Leave custom dates blank to use the built-in Taiwan solar/lunar calendar calculation. To override with fixed dates, enter MM-DD (e.g. 12-01 and 12-26).', 'seasonal-taiwan-effects' ); ?></p>
 
 					<table class="widefat striped" style="max-width: 960px; margin-top: 10px;">
 						<thead>
 							<tr>
-								<th style="width:70px;"><?php esc_html_e( '啟用', 'wpw-seasonal-taiwan-effects' ); ?></th>
-								<th><?php esc_html_e( '節慶', 'wpw-seasonal-taiwan-effects' ); ?></th>
-								<th><?php esc_html_e( '動畫特效', 'wpw-seasonal-taiwan-effects' ); ?></th>
-								<th><?php esc_html_e( '今年自動排程區間', 'wpw-seasonal-taiwan-effects' ); ?></th>
-								<th><?php esc_html_e( '自訂開始 (MM-DD)', 'wpw-seasonal-taiwan-effects' ); ?></th>
-								<th><?php esc_html_e( '自訂結束 (MM-DD)', 'wpw-seasonal-taiwan-effects' ); ?></th>
+								<th style="width:70px;"><?php esc_html_e( 'Enable', 'seasonal-taiwan-effects' ); ?></th>
+								<th><?php esc_html_e( 'Festival', 'seasonal-taiwan-effects' ); ?></th>
+								<th><?php esc_html_e( 'Animation Effect', 'seasonal-taiwan-effects' ); ?></th>
+								<th><?php esc_html_e( 'Scheduled Range This Year', 'seasonal-taiwan-effects' ); ?></th>
+								<th><?php esc_html_e( 'Custom Start (MM-DD)', 'seasonal-taiwan-effects' ); ?></th>
+								<th><?php esc_html_e( 'Custom End (MM-DD)', 'seasonal-taiwan-effects' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
 							<?php foreach ( $summary as $row ) : ?>
 								<?php
-								$fid      = $row['id'];
-								$f_saved  = isset( $options['festivals'][ $fid ] ) ? $options['festivals'][ $fid ] : array();
-								$f_start  = isset( $f_saved['start'] ) ? (string) $f_saved['start'] : '';
-								$f_end    = isset( $f_saved['end'] ) ? (string) $f_saved['end'] : '';
+								$fid     = $row['id'];
+								$f_saved = isset( $options['festivals'][ $fid ] ) ? $options['festivals'][ $fid ] : array();
+								$f_start = isset( $f_saved['start'] ) ? (string) $f_saved['start'] : '';
+								$f_end   = isset( $f_saved['end'] ) ? (string) $f_saved['end'] : '';
 								?>
 								<tr>
 									<td>
@@ -361,22 +361,22 @@ if ( ! class_exists( 'WPW_STE_Settings' ) ) {
 									<td><strong><?php echo esc_html( $row['label'] ); ?></strong></td>
 									<td><?php echo esc_html( $row['effect_name'] ); ?></td>
 									<td>
-										<code><?php echo esc_html( $row['start_date'] . ' ～ ' . $row['end_date'] ); ?></code>
+										<code><?php echo esc_html( $row['start_date'] . ' – ' . $row['end_date'] ); ?></code>
 										<br />
 										<small style="color:#64748b;"><?php echo esc_html( $row['rule_note'] ); ?></small>
 									</td>
 									<td>
-										<input type="text" placeholder="自動" pattern="(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])" name="<?php echo esc_attr( $opt_name ); ?>[festivals][<?php echo esc_attr( $fid ); ?>][start]" value="<?php echo esc_attr( $f_start ); ?>" class="small-text" />
+										<input type="text" placeholder="<?php esc_attr_e( 'Auto', 'seasonal-taiwan-effects' ); ?>" pattern="(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])" name="<?php echo esc_attr( $opt_name ); ?>[festivals][<?php echo esc_attr( $fid ); ?>][start]" value="<?php echo esc_attr( $f_start ); ?>" class="small-text" />
 									</td>
 									<td>
-										<input type="text" placeholder="自動" pattern="(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])" name="<?php echo esc_attr( $opt_name ); ?>[festivals][<?php echo esc_attr( $fid ); ?>][end]" value="<?php echo esc_attr( $f_end ); ?>" class="small-text" />
+										<input type="text" placeholder="<?php esc_attr_e( 'Auto', 'seasonal-taiwan-effects' ); ?>" pattern="(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])" name="<?php echo esc_attr( $opt_name ); ?>[festivals][<?php echo esc_attr( $fid ); ?>][end]" value="<?php echo esc_attr( $f_end ); ?>" class="small-text" />
 									</td>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>
 					</table>
 
-					<?php submit_button( __( '儲存設定', 'wpw-seasonal-taiwan-effects' ) ); ?>
+					<?php submit_button( __( 'Save Settings', 'seasonal-taiwan-effects' ) ); ?>
 				</form>
 			</div>
 			<?php

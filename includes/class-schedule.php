@@ -2,17 +2,17 @@
 /**
  * Taiwan festival scheduler (Solar + Official Taiwan Lunar Calendar lookup 2025-2038).
  *
- * @package WPW_Seasonal_Taiwan_Effects
+ * @package Seasonal_Taiwan_Effects
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
+if ( ! class_exists( 'Seasonal_Taiwan_Effects_Schedule' ) ) {
 
-	class WPW_STE_Schedule {
+	class Seasonal_Taiwan_Effects_Schedule {
 
 		/**
-		 * Official Taiwan Lunar New Year Day (農曆正月初一) Gregorian dates (2025-2038).
+		 * Official Taiwan Lunar New Year Day (Lunar Jan 1) Gregorian dates (2025-2038).
 		 *
 		 * @var array<int, string>
 		 */
@@ -34,7 +34,7 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 		);
 
 		/**
-		 * Official Taiwan Mid-Autumn Festival (農曆八月十五) Gregorian dates (2025-2038).
+		 * Official Taiwan Mid-Autumn Festival (Lunar Aug 15) Gregorian dates (2025-2038).
 		 *
 		 * @var array<int, string>
 		 */
@@ -64,27 +64,27 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 			return array(
 				'christmas'      => array(
 					'id'          => 'christmas',
-					'label'       => __( '聖誕節', 'wpw-seasonal-taiwan-effects' ),
-					'effect_name' => __( '飄雪動畫', 'wpw-seasonal-taiwan-effects' ),
-					'rule_note'   => __( '每年固定 12/01 – 12/26', 'wpw-seasonal-taiwan-effects' ),
+					'label'       => __( 'Christmas', 'seasonal-taiwan-effects' ),
+					'effect_name' => __( 'Falling Snow', 'seasonal-taiwan-effects' ),
+					'rule_note'   => __( 'Fixed annually: Dec 1 – Dec 26', 'seasonal-taiwan-effects' ),
 				),
 				'new_year'       => array(
 					'id'          => 'new_year',
-					'label'       => __( '元旦', 'wpw-seasonal-taiwan-effects' ),
-					'effect_name' => __( '彩帶動畫', 'wpw-seasonal-taiwan-effects' ),
-					'rule_note'   => __( '每年固定 12/27 – 隔年 01/04', 'wpw-seasonal-taiwan-effects' ),
+					'label'       => __( 'New Year', 'seasonal-taiwan-effects' ),
+					'effect_name' => __( 'Festive Ribbons & Confetti', 'seasonal-taiwan-effects' ),
+					'rule_note'   => __( 'Fixed annually: Dec 27 – Jan 4', 'seasonal-taiwan-effects' ),
 				),
 				'lunar_new_year' => array(
 					'id'          => 'lunar_new_year',
-					'label'       => __( '農曆新年', 'wpw-seasonal-taiwan-effects' ),
-					'effect_name' => __( '紅包、梅花飄落', 'wpw-seasonal-taiwan-effects' ),
-					'rule_note'   => __( '自動依台灣農曆：初一前 6 天至正月十五元宵節', 'wpw-seasonal-taiwan-effects' ),
+					'label'       => __( 'Lunar New Year', 'seasonal-taiwan-effects' ),
+					'effect_name' => __( 'Red Envelopes & Plum Blossoms', 'seasonal-taiwan-effects' ),
+					'rule_note'   => __( 'Auto Taiwan Lunar Calendar: 6 days before Lunar Jan 1 through Lantern Festival', 'seasonal-taiwan-effects' ),
 				),
 				'mid_autumn'     => array(
 					'id'          => 'mid_autumn',
-					'label'       => __( '中秋節', 'wpw-seasonal-taiwan-effects' ),
-					'effect_name' => __( '桂花飄落', 'wpw-seasonal-taiwan-effects' ),
-					'rule_note'   => __( '自動依台灣農曆：中秋前 7 天至中秋後 2 天', 'wpw-seasonal-taiwan-effects' ),
+					'label'       => __( 'Mid-Autumn Festival', 'seasonal-taiwan-effects' ),
+					'effect_name' => __( 'Falling Osmanthus Blossoms', 'seasonal-taiwan-effects' ),
+					'rule_note'   => __( 'Auto Taiwan Lunar Calendar: 7 days before through 2 days after Mid-Autumn Day', 'seasonal-taiwan-effects' ),
 				),
 			);
 		}
@@ -145,7 +145,7 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 					);
 
 				case 'lunar_new_year':
-					$cny_dates = apply_filters( 'wpw_ste_lunar_new_year_dates', self::$lunar_new_year_dates );
+					$cny_dates = apply_filters( 'seasonal_taiwan_effects_lunar_new_year_dates', self::$lunar_new_year_dates );
 					if ( ! isset( $cny_dates[ $year ] ) ) {
 						return null;
 					}
@@ -155,7 +155,7 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 					);
 
 				case 'mid_autumn':
-					$ma_dates = apply_filters( 'wpw_ste_mid_autumn_dates', self::$mid_autumn_dates );
+					$ma_dates = apply_filters( 'seasonal_taiwan_effects_mid_autumn_dates', self::$mid_autumn_dates );
 					if ( ! isset( $ma_dates[ $year ] ) ) {
 						return null;
 					}
@@ -180,7 +180,7 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 				return false;
 			}
 			list( $m, $d ) = array_map( 'intval', explode( '-', $mmdd ) );
-			return checkdate( $m, $d, 2028 ); // Leap-year safe validation.
+			return checkdate( $m, $d, 2028 );
 		}
 
 		/**
@@ -221,7 +221,6 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 					continue;
 				}
 
-				// Check previous year first (handles Dec -> Jan wrap), then current year.
 				foreach ( array( $year - 1, $year ) as $check_year ) {
 					$range = $this->get_festival_range_for_year( $festival_id, $check_year, $options );
 					if ( empty( $range ) ) {
@@ -237,12 +236,12 @@ if ( ! class_exists( 'WPW_STE_Schedule' ) ) {
 							'end_date'    => $range['end_date'],
 						);
 
-						return apply_filters( 'wpw_ste_active_festival', $result, $today, $options );
+						return apply_filters( 'seasonal_taiwan_effects_active_festival', $result, $today, $options );
 					}
 				}
 			}
 
-			return apply_filters( 'wpw_ste_active_festival', null, $today, $options );
+			return apply_filters( 'seasonal_taiwan_effects_active_festival', null, $today, $options );
 		}
 
 		/**

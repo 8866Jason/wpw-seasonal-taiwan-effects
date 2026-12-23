@@ -18,7 +18,7 @@
 	}
 
 	var VALID_EFFECTS = ['christmas', 'lunar_new_year', 'new_year', 'mid_autumn'];
-	var CANVAS_ID = 'wpw-seasonal-effects-canvas';
+	var CANVAS_ID = 'seasonal-taiwan-effects-canvas';
 
 	var CONFETTI_COLORS = [
 		'#F59E0B', // Warm Gold
@@ -708,13 +708,14 @@
 	}
 
 	var engine = createEngine();
+	global.SeasonalTaiwanEffects = engine;
 	global.WPWSeasonalEffects = engine;
 
 	// Auto-initialize when loaded by WordPress plugin config
 	function autoBoot() {
-		var wpCfg = global.wpwSeasonalEffectsConfig;
-		if (wpCfg && wpCfg.autoStart !== false) {
-			engine.start(wpCfg);
+		var cfg = global.seasonalTaiwanEffectsConfig || global.wpwSeasonalEffectsConfig;
+		if (cfg && cfg.autoStart !== false) {
+			engine.start(cfg);
 		}
 	}
 
